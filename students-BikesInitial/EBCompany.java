@@ -21,11 +21,11 @@ public class EBCompany
     */
 
 
-    public EBCompany(String name, ArrayList<ElectricBike> subscribedBikes, ArrayList<BikeStation> bikeStations)
+    public EBCompany(String name)
     {
-        this.subscribedBikes = subscribedBikes;
         this.name = name;
-        this.bikeStations = bikeStations;
+        //subscribedBikes = new ArrayList<>();
+        //bikeStations = new ArrayList<>();
     }
 
     /**
@@ -64,7 +64,7 @@ public class EBCompany
     public BikeStation getBikeStation(String id)
     {
         for(BikeStation bs : bikeStations){
-            if (bs.getId() == id){
+            if (bs.getId().equals(id)){
                 return bs;
             }
         }
@@ -98,6 +98,8 @@ public class EBCompany
     /**
      * Clears all managed bikes and stations, resetting the company to an empty state.
     */
+
+
     public void reset(){
         name = "";
         subscribedBikes = new ArrayList<>();

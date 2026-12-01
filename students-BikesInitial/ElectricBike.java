@@ -1,5 +1,5 @@
 
-    import java.util.List;
+import java.util.List;
 
 
     /**
@@ -11,7 +11,7 @@
      */
     public class ElectricBike 
     {
-        private char[] idBike = new char[6];
+        private String idBike;
         private EBCompany company;
         private Location location;
         private Location targetLocation;
@@ -20,6 +20,7 @@
         private int batteryLevel;
         private int wsCharged;
         private boolean reachedTarget;
+        private int numPasos;
         private int chargesCount;
         private int chargestCost; // indica el coste total de las recargas que ha realizado la bicicleta. El 
                                     //coste de cada recarga se calcula como los wh cargados por el coste de la recarga 
@@ -44,10 +45,10 @@
             this.company=company;
             this.location=location;
             this.targetLocation=targetLocation;
-            this.idBike= id.toCharArray();
+            this.idBike= id;
             this.batteryCapacity=batteryCapacity;
             this.reachedTarget = reachedTarged;
-
+            this.numPasos = 0;
         }
 
         /**
@@ -55,7 +56,11 @@
          */
         public String getIdBike()
         {
-            return idBike.toString();    
+            return idBike;    
+        }
+
+        public void setIdBike(String idBike){
+            this.idBike =  idBike;
         }
 
         /**
@@ -75,6 +80,10 @@
         public Location getTargetLocation()
         {
             return targetLocation;    
+        }
+
+        public void setTargedLocation(Location targetLocation){
+            this.targetLocation = targetLocation;
         }
 
         /**
@@ -110,6 +119,14 @@
             wsCharged += ws;
         }
 
+        public void setCompany(EBCompany company){
+            this.company = company;
+        }
+
+        public void addChargesCount(){
+            chargesCount ++;
+        }
+
         /**
          * Set the required final target location.
          * @param location Where to go. Must not be null.
@@ -127,7 +144,13 @@
          * {@link BikeStation} and sets it as the {@code rechargingLocation}.
         */
 
+        public List<Dock> getDocks() {
+            return docks;
+        }
+
         public void calculateRoute() {
+            
+
             if (enoughBattery()) {
                 setRechargingLocation(null);
             } else {
@@ -158,15 +181,22 @@
          * Gets a string representation of the planned route, including the recharging stop if one exists.
          * @return A string showing the route: {@code currentLocation -> [rechargingLocation ->] targetLocation}.
          */
-        public String getStringRoute()
+        public String getStringRoute(ElectricBike eb)
         {
-        //TODO: Complete this code
-        return null;
-        }
+            int x = eb.location.getX();
+            int y = eb.location.getY();
+            int rechX = eb.rechargingLocation.getLocation().getX();
+            int rechY = eb.rechargingLocation.getLocation().getY();
+            int targX = eb.targetLocation.getX();
+            int targY = eb.targetLocation.getY();
+
+            String route =  x + ", " + y + " -> " + rechX + ", " + rechY + " -> " + targX + ", " + targY;
+            return route;
+        } 
 
         public boolean enoughBattery(   )
         {
-           int totalDistancia = distanceToTheTargetLocation(targetLocation);
+            int totalDistancia = distanceToTheTargetLocation(targetLocation);
            // 5 wh por cada paso que da al moverse por la ciudad.
             return (batteryLevel/5) >= totalDistancia;
         }
@@ -174,39 +204,18 @@
         /**
          * Determines the optimal intermediate {@link BikeStation} to visit for recharging
          * if the bike cannot reach the final target directly.
-         * Sets {@code rechargingLocation} to the chosen station's location.
-         */
-        public void calculateRechargingPosition() // esto lo hemos hecho ya
-        {
-            //TODO: Complete this code
-        }
+         * Sets {@code rechargingLocation} to the chosen station's loc
 
         /**
          * Get the Manhattan-like distance to the final target location from the current location.
          *  If Point A is at (2, 3) and Point B is at (5, 7), the Manhattan distance is |2 - 5| + |3 - 7| = 3 + 4 = 7 units.
          * @return The distance to the target location.
-         */
+        */
+
         public int distanceToTheTargetLocation(Location L)
         { // pide usar metodo distance de location.
             return location.distance(L);
         }
-
-        /**
-         * Simulates the recharging process when the bike arrives at a {@code rechargingLocation}.
-         * The battery is charged to full capacity, the cost is calculated, and the route is recalculated.
-         * //TODO complete the JavaDoc comments
-        */
-       /*Método  que  realice  la  recarga  de  la  bicicleta  una  vez  llegue  al  punto  de  recarga 
-        (“recharge”). Este método debe realizar todas las operaciones que la recarga implica:  
-        ■  seleccionar el primer dock libre que haya en la BikeStation y se cargará la 
-        bicicleta  suministrando  los  wh  que fueran necesarios hasta completar la 
-        batería de la bicicleta (capacidad de la batería - carga actual en wh);  
-        ■  almacenar el dock en el que ha cargado en la colección docks; 
-        ■  actualizar el coste, wh y veces que la bicicleta ha recargado; actualizar el 
-        nivel de la batería de la bicicleta (se cargará hasta el máximo de capacidad), 
-        actualizar  la  lista  de  bicicletas  recargados  en  el  dock,  y  finalmente, 
-        recalcular la ruta de la bicicleta para llegar al destino final (el proceso será el 
-        mismo que el explicado en el punto anterior).  */
 
 
         public void recharge(BikeStation bikeStation) // 
@@ -228,42 +237,33 @@
                 batteryLevel += porcentajeCargado;
                 */ // esto lo he cambiado a dock -> recharge (es una de las preguntas)
 
-                this.chargesCount +=1;
-                this.calculateRoute();
+                addChargesCount();
+                calculateRoute();
             }
 
         } 
 
+        public int getNumPasos(){
+            return numPasos;
+        }
 
-        /*
-        Debe  poder  realizar  una  acción  en  la  simulación  (método  “act”),  esta  acción  está 
-            compuesta por los siguientes pasos:  
-            a.  debe obtener y moverse a la siguiente posición que le corresponda en su camino 
-            (en función de su destino, estación de bicicletas o destino final): 
-            ■  si ya está en su destino:  
-            ●  incrementará el contador idleCount. 
-            ●  debe permanecer en esa posición sin moverse hasta el final de la 
-            simulación. 
-            ■  si la siguiente posición coincide con la posición targetLocation: 
-            ●  registrará que ya ha llegado a su destino. 
-            ■  si la siguiente posición coincide con la posición de la estación de bicicletas a 
-            la que se dirigía deberá llevar a cabo el proceso de carga comentado en el 
-            método “recharge”, es decir: 
-            ●  llevará a cabo el proceso de carga comentado anteriormente en el 
-            método “recharge”. 
-            ●  si no hubiera un dock que pueda ser seleccionado, debe permanecer 
-            en esa posición sin moverse hasta el final de la simulación. 
-        */
-        
         public void act(   )
         {
+
             calculateRoute();
+
+
 
             Location next = getTargetLocation();
             if (location == next){
                 idleCount += 1;
             }
             else{
+                
+                location = location.nextLocation(location);
+                numPasos +=1;
+
+                
                 if (next == targetLocation){
                     reachedTarget = true;
                     location = next; // ns si es necesario 
@@ -290,9 +290,10 @@
          * @return A string containing the bike's name, plate, battery info, charge counts, costs, idle count, and route.
          */
         @Override
+        
         public String toString(){
-            //TODO: Complete this code 
-            return null;
+            String s = "ID bici: " + idBike + " Batería: " + batteryCapacity +  " Cargado: " + batteryLevel + " Coste: " + chargestCost + " Idle Amount: " + idleCount + " Route: " + getStringRoute(this);
+            return s;
         }
 
     

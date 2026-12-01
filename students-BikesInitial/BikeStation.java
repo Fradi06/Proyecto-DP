@@ -9,7 +9,7 @@ import java.util.ArrayList;
  */
 public class BikeStation
 {
-    /* TODO
+    /*
     -  esta  estructura  se  mantendrá  ordenada  de  acuerdo  a  un  criterio  de 
     comparación de docks, que, en la Entrega Inicial será decreciente por su 
     velocidad de carga. En caso de empate, de manera creciente por su tarifa 
@@ -21,15 +21,10 @@ public class BikeStation
     private Location localizacion;
     private ArrayList<Dock> docks;
 
-    public BikeStation(String idStation, Location localizacion, ArrayList<Dock> numDocks) {
+    public BikeStation(String idStation, Location localizacion) {
         this.idStation = idStation;
         this.localizacion = localizacion;
         this.docks = new ArrayList<>();
-
-        for (Dock d : numDocks) { // num de docs para inicializar
-            this.docks.add(d); //no tiene contructor? //No tiene un constructor vacio
-        }
-
     }
 
     /**
@@ -121,7 +116,6 @@ public class BikeStation
      * @param location Where it is. Must not be null.
      * @throws NullPointerException If location is null.
      */
-    //TODO no está bien hecho ni de coña Begoña
     public void setLocation(Location location)
     {
         if(location == null){
@@ -133,6 +127,7 @@ public class BikeStation
         
     }
 
-    //TODO complete the rest of the code
-
+    public void setIdStation(String id){
+        this.idStation = id;
+    }
 }

@@ -36,7 +36,7 @@ public class Location
      * @param destination The {@link Location} we want to get to.
      * @return The next {@link Location} one step closer to the destination. Returns the destination
      * if this location is already the destination.
-     */
+    */
     
     
     public Location nextLocation(Location destination) //obtiene la siguiente, no la cambia.
@@ -92,13 +92,22 @@ public class Location
     @Override
     public boolean equals(Object other)
     {
-         //TODO: Complete this code
+        if (this == other) {
         return true;
+        }
+
+        if (other == null || !(other instanceof Location)){
+            return false;
+        }
+
+        Location otherLocation = (Location) other;
+
+        return this.x == otherLocation.x && this.y == otherLocation.y;
     }
     
     /**
      * @return A string representation of the location in the format "x-y".
-     */
+     *///
     @Override
     public String toString()
     {

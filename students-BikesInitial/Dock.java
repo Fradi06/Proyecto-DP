@@ -16,22 +16,18 @@ public class Dock
     private Location localizacion;
     private boolean free;
 
-   
-    public Dock(String id, int CSpeed, float fee, ArrayList<ElectricBike> arrayBicisRecargadas, int colected, Location localizacion)
+    public Dock(String id, int CSpeed, float fee)
     {
         this.idDock = id;
         this.chargingSpeed = CSpeed;
         this.chargingFee = fee;
-        if (fee == 0 ){
-            free = true;
-        }
-        else{
-            free = false;
-        }
 
-        bikesRecharged = arrayBicisRecargadas;
-        amountCollected = colected;
-        this.localizacion = localizacion;
+        free = false;
+
+        bikesRecharged = new ArrayList<>();
+        amountCollected = 0;
+
+        this.localizacion = null; //nos lo deberian dar en algun lado o set
         
     }
 
@@ -75,6 +71,29 @@ public class Dock
         return localizacion;
     }
 
+    public void setIdDock(String id){
+        this.idDock = id;
+    }
+
+    public void setChargingSpeed(int chargingSpeed){
+        this.chargingSpeed = chargingSpeed;
+    }
+
+    public void setChargingFee(float chargingFee){
+        this.chargingFee = chargingFee;
+    }
+
+    public void setFree(boolean free){
+        this.free = free;
+    }
+
+    public void setLocation(Location location){
+        this.localizacion = location;
+    }
+
+    public void setBikesRecharged(ElectricBike bike){
+        this.bikesRecharged.add(bike);
+    }
 
     /**
      * @return The total number of {@link ElectricBike}s that have been recharged by this dock.
@@ -83,16 +102,15 @@ public class Dock
         return bikesRecharged.size();
     }
 
-    public void setChargerBikes(){
-
-        //TODO
-        
+    public ArrayList<ElectricBike> getEBRecharged(){   
+        return bikesRecharged;
     }
-
+    
     /**
      * Returns a string representation of the dock, including its ID, speed, fee, and the number of EBs recharged.
      * @return A string representation of the dock.
      */
+    @Override
     public String toString()//Dock: CC00_003, 80wh, 0.8€, 0, 0.0€)
     {
         String cad = "(Dock:"  + getIdDock() + ", " + getChargingSpeed() + "wh, " + getChargingFee() + "€, " + getNumerEBRecharged() + ")";  

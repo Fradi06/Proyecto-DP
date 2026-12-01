@@ -15,7 +15,9 @@ public class ComparatorEBIdBike implements Comparator<ElectricBike>
      * @param eb2 The second electric bike to be compared.
      * @return A negative integer, zero, or a positive integer as the first
      * bike's plate is less than, equal to, or greater than the second.
-     */
+    */
+
+    @Override
     public int compare(ElectricBike eb1, ElectricBike eb2){  
         if (eb1.getIdBike().compareTo(eb2.getIdBike()) < 0) {
             return -1; // eb1's ID is less than eb2's ID
